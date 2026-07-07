@@ -1,0 +1,35 @@
+Sample Serial Monitor Output (115200 baud)
+============================================
+
+=================================
+ UAV Telemetry & Ground Control 
+ System - Boot Sequence Starting 
+=================================
+MPU6050 initialized.
+OLED initialized.
+Connecting to Wi-Fi.....
+Wi-Fi connected. IP address: 192.168.1.50
+TCP telemetry server started on port 5000
+Boot complete. Entering main loop.
+LAT,LON,ALT,ROLL,PITCH,YAW,BATTERY_VOLTAGE,BATTERY_PERCENT,GPSFIX,PACKET,TIME,RSSI
+
+Sample Telemetry Packets (as sent over TCP / Serial)
+======================================================
+
+18.520400,73.856700,201.5,1.24,-0.87,45.32,7.98,82,0,1,00:00:01,-58
+18.520430,73.856720,202.0,1.31,-0.79,45.90,7.98,82,0,2,00:00:02,-59
+18.520460,73.856740,202.5,1.18,-0.91,46.55,7.97,81,0,3,00:00:03,-57
+18.520490,73.856760,203.0,1.42,-0.85,47.02,7.97,81,0,4,00:00:04,-60
+18.520520,73.856780,203.5,1.29,-0.88,47.68,7.96,80,0,5,00:00:05,-58
+
+Notes
+-----
+- GPSFIX = 0 indicates no real satellite fix; the firmware is
+  supplying simulated coordinates so the pipeline can still be
+  demonstrated indoors. GPSFIX = 1 appears once a real NEO-6M
+  fix is acquired outdoors with clear sky view.
+- BATTERY_PERCENT will fall below 20 during a discharge test,
+  at which point the Red LED and buzzer activate automatically
+  (see main.cpp -> handleBatteryWarning()).
+- TIME is elapsed time since boot (HH:MM:SS), not wall-clock time,
+  since the ESP32 has no RTC in this build.

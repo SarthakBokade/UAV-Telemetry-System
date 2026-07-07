@@ -1,0 +1,69 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a2e">UAV Telemetry &amp; Ground Control System — Block Diagram</text>
+
+  <!-- GPS Module -->
+  <rect x="40" y="90" width="180" height="70" rx="8" fill="#dff0ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="130" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">NEO-6M GPS</text>
+  <text x="130" y="138" text-anchor="middle" font-size="12" fill="#333">UART2 · 9600 baud</text>
+
+  <!-- MPU6050 -->
+  <rect x="40" y="200" width="180" height="70" rx="8" fill="#dff0ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="130" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">MPU6050 IMU</text>
+  <text x="130" y="248" text-anchor="middle" font-size="12" fill="#333">I2C · GPIO21/22</text>
+
+  <!-- Battery Divider -->
+  <rect x="40" y="310" width="180" height="70" rx="8" fill="#dff0ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="130" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">Battery Divider</text>
+  <text x="130" y="358" text-anchor="middle" font-size="12" fill="#333">ADC · GPIO34</text>
+
+  <!-- ESP32 -->
+  <rect x="330" y="200" width="220" height="120" rx="10" fill="#fef3c7" stroke="#b7791f" stroke-width="2.5"/>
+  <text x="440" y="245" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">ESP32 DevKit V1</text>
+  <text x="440" y="268" text-anchor="middle" font-size="12" fill="#333">Sensor Fusion-Free</text>
+  <text x="440" y="286" text-anchor="middle" font-size="12" fill="#333">Modular Firmware</text>
+  <text x="440" y="304" text-anchor="middle" font-size="12" fill="#333">CSV Packet Builder</text>
+
+  <!-- OLED + LEDs + Buzzer -->
+  <rect x="330" y="360" width="220" height="90" rx="8" fill="#e6ffed" stroke="#2f855a" stroke-width="2"/>
+  <text x="440" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">Local Indicators</text>
+  <text x="440" y="405" text-anchor="middle" font-size="12" fill="#333">OLED · Green/Red LED</text>
+  <text x="440" y="423" text-anchor="middle" font-size="12" fill="#333">Buzzer (low batt / GPS fail)</text>
+
+  <!-- Wi-Fi / Serial -->
+  <rect x="620" y="200" width="220" height="80" rx="8" fill="#f0e6ff" stroke="#6b46c1" stroke-width="2"/>
+  <text x="730" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">Wi-Fi TCP Socket</text>
+  <text x="730" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">or USB Serial</text>
+  <text x="730" y="268" text-anchor="middle" font-size="12" fill="#333">CSV Telemetry Stream</text>
+
+  <!-- GCS -->
+  <rect x="620" y="330" width="220" height="90" rx="8" fill="#ffe6e6" stroke="#c53030" stroke-width="2"/>
+  <text x="730" y="360" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a2e">Ground Control Station</text>
+  <text x="730" y="380" text-anchor="middle" font-size="12" fill="#333">Python + Tkinter GUI</text>
+  <text x="730" y="398" text-anchor="middle" font-size="12" fill="#333">Laptop, 1 Hz refresh</text>
+
+  <!-- Arrows: sensors -> ESP32 -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <line x1="220" y1="125" x2="330" y2="235" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="235" x2="330" y2="250" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="345" x2="330" y2="270" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ESP32 -> Indicators -->
+  <line x1="440" y1="320" x2="440" y2="358" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ESP32 -> Wi-Fi/Serial -->
+  <line x1="550" y1="245" x2="620" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Wi-Fi/Serial -> GCS -->
+  <line x1="730" y1="280" x2="730" y2="330" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <text x="450" y="590" text-anchor="middle" font-size="12" fill="#555">Sensors → ESP32 (I2C / UART / ADC) → Local Indicators + Wi-Fi/Serial → Ground Control Station</text>
+</svg>
